@@ -10,7 +10,7 @@ interface MealsItemProp {
   id?: string,
   title: string,
   slug: string,
-  image: File,
+  image: File | string,
   summary: string,
   creator: string,
   creator_email?: string,
@@ -31,11 +31,11 @@ export async function saveMeal(meal: MealsItemProp) {
   meal.slug = slugify(meal.title, { lower: true })
   meal.instructions = xss(meal.instructions!)
 
-  const fileExtension = meal.image.name.split(".").pop()
+  const fileExtension = (meal.image as File).name.split(".").pop()
   const fileName = `${meal.slug}.${fileExtension}`
   
   const stream = fs.createWriteStream(`public/images/${fileName}`)
-  const bufferedImage = await meal.image.arrayBuffer()
+  const bufferedImage = await (meal.image as File).arrayBuffer()
   stream.write(Buffer.from(bufferedImage), (error) => {
     if (error) {
       throw new Error("Saving image failed")
