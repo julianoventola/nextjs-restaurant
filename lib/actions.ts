@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { saveMeal } from "./meals";
+import { revalidatePath } from "next/cache";
 
 interface MealsItemProp {
   title: string,
@@ -42,6 +43,7 @@ export async function shareMeal(prevState: object, formData: FormData) {
     }
   }
   await saveMeal(meal);
+  revalidatePath("/meals")
   redirect("/meals")
 }
 
