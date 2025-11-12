@@ -4,6 +4,12 @@ import MealsGrid from "@/components/meals/meals-grid";
 import { getMeals } from "@/lib/meals";
 import { Suspense } from "react";
 import Loading from "./loading-out";
+import { type Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "All Meals 🍖",
+  description: "Browse all our meals",
+};
 
 
 async function RenderMeals() {

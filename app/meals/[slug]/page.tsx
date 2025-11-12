@@ -2,6 +2,7 @@ import Image from "next/image";
 import classes from "./page.module.css";
 import { getMeal } from "@/lib/meals";
 import { notFound } from "next/navigation";
+import { Metadata, ResolvingMetadata } from "next";
 interface MealsItem {
   id?: string,
   title: string,
@@ -11,6 +12,22 @@ interface MealsItem {
   creator: string,
   creator_email?: string,
   instructions?: string
+}
+type Props = {
+  params: Promise<{ slug: string }>
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params
+  const meal: MealsItem = getMeal(slug)
+  if (!meal) {
+    notFound()
+  }
+  return {
+    title: meal.title,
+    description: meal.summary
+  }
 }
 
 async function Details({ params }: {
